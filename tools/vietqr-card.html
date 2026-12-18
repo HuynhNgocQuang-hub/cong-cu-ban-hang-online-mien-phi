@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tạo Thẻ Chuyển Khoản VietQR Nhanh Miễn Phí — AutoShop Digital</title>
+  <meta name="description" content="Tạo mã QR chuyển khoản Ngân hàng &amp; Ví MoMo kèm sẵn số tiền, nội dung chuyển khoản và tên tài khoản trong 3 giây. Miễn phí 100%." />
+  <meta property="og:title" content="Tạo Thẻ Chuyển Khoản VietQR / MoMo Nhanh Miễn Phí" />
+  <meta property="og:description" content="Tạo mã QR kèm sẵn số tiền, nội dung chuyển khoản và tải ảnh PNG gửi khách trong 3 giây." />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Tạo Thẻ Chuyển Khoản VietQR Nhanh",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "VND" }
+  }
+  </script>
+  <style>
+    :root { --bg:#090d16; --card:#111827; --border:#1f2937; --text:#f9fafb; --muted:#9ca3af; --accent:#22c55e; }
+    * { box-sizing:border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin:0; background:radial-gradient(circle at top,#111827 0%,var(--bg) 65%); color:var(--text); padding:24px 16px; min-height:100vh; }
+    .wrap { max-width:920px; margin:0 auto; }
+    .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:10px; }
+    .top a { color:#38bdf8; text-decoration:none; font-size:0.9rem; font-weight:600; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    @media (max-width:780px){ .grid { grid-template-columns:1fr; } }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px; }
+    h1 { margin:0 0 6px; font-size:1.5rem; }
+    .sub { color:var(--muted); margin:0 0 20px; font-size:0.94rem; }
+    label { display:block; font-size:0.84rem; color:var(--muted); margin:10px 0 4px; }
+    input, select { width:100%; padding:10px 12px; border-radius:9px; border:1px solid var(--border); background:#0b1220; color:var(--text); font-size:0.94rem; }
+    .qr-card { background:#fff; color:#0f172a; border-radius:14px; padding:16px; text-align:center; }
+    .qr-card img { max-width:250px; width:100%; height:auto; }
+    .btns { display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
+    .btn { flex:1; padding:10px 12px; border:none; border-radius:9px; font-weight:700; cursor:pointer; text-align:center; text-decoration:none; font-size:0.88rem; }
+    .btn-primary { background:var(--accent); color:#052e16; }
+    .btn-sec { background:#1f2937; color:#f9fafb; border:1px solid var(--border); }
+    .cta { margin-top:16px; background:#0b1220; border:1px solid #166534; border-radius:12px; padding:14px; font-size:0.88rem; }
+    .cta a { color:#4ade80; font-weight:700; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a href="https://shoptoolngocquang.huynhngocquang02092005.workers.dev/">← Quay lại AutoShop Digital</a>
+      <div style="display:flex;gap:14px;flex-wrap:wrap">
+        <a href="./quick-reply.html">Tạo tin chốt đơn</a>
+        <a href="./profit-calculator.html">Máy Tính Lãi Sàn →</a>
+      </div>
+    </div>
+    <h1>Tạo Thẻ Chuyển Khoản VietQR Nhanh</h1>
+    <p class="sub">Điền thông tin để tạo ngay mã QR Ngân hàng hoặc Ví MoMo kèm sẵn số tiền &amp; nội dung gửi cho khách.</p>
+
+    <div class="grid">
+      <div class="card">
+        <label>Ngân hàng / Ví nhận tiền</label>
+        <select id="bank" onchange="renderQR()">
+          <option value="971025">Ví MoMo (971025)</option>
+          <option value="970422">MB Bank (970422)</option>
+          <option value="970436">Vietcombank (970436)</option>
+          <option value="970415">VietinBank (970415)</option>
+          <option value="970418">BIDV (970418)</option>
+          <option value="970407">Techcombank (970407)</option>
+          <option value="970416">ACB (970416)</option>
+          <option value="970403">Sacombank (970403)</option>
+          <option value="970405">Agribank (970405)</option>
+          <option value="970441">VIB (970441)</option>
+          <option value="970437">HDBank (970437)</option>
+          <option value="970423">TPBank (970423)</option>
+          <option value="970432">VPBank (970432)</option>
+          <option value="963388">Timo Digital Bank (963388)</option>
+        </select>
+
+        <label>Số tài khoản / SĐT MoMo</label>
+        <input id="acc" value="0123456789" oninput="renderQR()" />
+
+        <label>Tên chủ tài khoản (in hoa không dấu, tùy chọn)</label>
+        <input id="accName" placeholder="VD: NGUYEN VAN A" oninput="renderQR()" />
+
+        <label>Số tiền cần nhận (VND, để trống nếu khách tự nhập)</label>
+        <input id="amount" type="number" min="0" step="1000" value="150000" oninput="renderQR()" />
+
+        <label>Nội dung chuyển khoản</label>
+        <input id="note" value="Thanh toan don hang" oninput="renderQR()" />
+      </div>
+
+      <div class="card">
+        <div class="qr-card">
+          <img id="qrImg" alt="VietQR Card" />
+          <div id="qrMeta" style="font-size:0.86rem;font-weight:700;margin-top:6px"></div>
+        </div>
+        <div class="btns">
+          <button id="copyUrlBtn" class="btn btn-primary" onclick="copyQrLink()">Copy Link Ảnh QR</button>
+          <button id="openQrLink" type="button" class="btn btn-sec" onclick="downloadQrPng()">⬇ Tải Ảnh PNG</button>
+          <a id="toQuickReplyBtn" class="btn btn-sec" href="./quick-reply.html">💬 Kèm tin chốt đơn →</a>
+        </div>
+        <div class="cta">
+          💡 Muốn <strong>tự động lưu sổ đơn, tính lãi ròng &amp; xuất hóa đơn CSV</strong> ngay khi tạo mã?
+          <br><a href="https://shoptoolngocquang.huynhngocquang02092005.workers.dev/?product=vietqr-pos-kit&promo=LAUNCH20">Xem bộ VietQR POS Mini (chỉ 47.200đ với mã LAUNCH20) →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CFG_KEY = 'autoshop_qr_card_cfg_v1';
+    const fmt = (n) => Number(n || 0).toLocaleString('vi-VN') + ' đ';
+    let currentQrUrl = '';
+
+    (function loadCfg() {
+      const cfg = JSON.parse(localStorage.getItem(CFG_KEY) || '{}');
+      if (cfg.bank) document.getElementById('bank').value = cfg.bank;
+      if (cfg.acc) document.getElementById('acc').value = cfg.acc;
+      if (cfg.name) document.getElementById('accName').value = cfg.name;
+    })();
+
+    function renderQR() {
+      const bank = document.getElementById('bank').value;
+      const acc = document.getElementById('acc').value.trim() || '0123456789';
+      const name = document.getElementById('accName').value.trim();
+      const amount = Number(document.getElementById('amount').value || 0);
+      const note = document.getElementById('note').value.trim();
+      localStorage.setItem(CFG_KEY, JSON.stringify({ bank, acc, name }));
+
+      const params = new URLSearchParams();
+      if (amount > 0) params.set('amount', String(amount));
+      if (note) params.set('addInfo', note);
+      if (name) params.set('accountName', name);
+
+      const qs = params.toString();
+      currentQrUrl = `https://img.vietqr.io/image/${encodeURIComponent(bank)}-${encodeURIComponent(acc)}-compact2.png${qs ? '?' + qs : ''}`;
+      document.getElementById('qrImg').src = currentQrUrl;
+      document.getElementById('qrMeta').textContent = `${acc}${amount > 0 ? ' • ' + fmt(amount) : ''}${note ? ' • ' + note : ''}`;
+      const qrLinkEl = document.getElementById('toQuickReplyBtn');
+      if (qrLinkEl) {
+        const rq = new URLSearchParams();
+        if (amount > 0) rq.set('amount', String(amount));
+        if (note) rq.set('note', note);
+        rq.set('qr', currentQrUrl);
+        qrLinkEl.href = './quick-reply.html?' + rq.toString();
+      }
+    }
+
+    async function downloadQrPng() {
+      try {
+        const res = await fetch(currentQrUrl);
+        const blob = await res.blob();
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'vietqr-card.png';
+        a.click();
+      } catch {
+        window.open(currentQrUrl, '_blank', 'noopener');
+      }
+    }
+
+    function copyQrLink() {
+      navigator.clipboard?.writeText(currentQrUrl);
+      const btn = document.getElementById('copyUrlBtn');
+      btn.textContent = '✓ Đã copy link QR!';
+      setTimeout(() => { btn.textContent = 'Copy Link Ảnh QR'; }, 1400);
+    }
+
+    renderQR();
+  </script>
+</body>
+</html>
